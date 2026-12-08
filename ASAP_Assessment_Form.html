@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASAP Assessment Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, official, encouraging — a state guide teams trust.
+   IDEA: the printed ASAP workbook, made fillable: rubric rows you tick, a score sheet that adds itself.
+   PICTURE: the form itself, with a live progress rail of the four clusters.
+   COLOUR and TYPE: Plan Your Way OK navy, sky blue, teal; Atkinson Hyperlegible Next.
+   LAYOUT: one calm column, sticky section links, rubric cards stacking on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1626);--ink:light-dark(#12233a,#e6eef7);--muted:light-dark(#4a5b70,#a9b8c9);--navy:light-dark(#002b5c,#9cc7ff);--sky:light-dark(#1d9ad6,#56b6e8);--teal:light-dark(#11627f,#62b3cf);--panel:light-dark(#eef4f9,#142338);--line:light-dark(#c9d6e3,#2a3d57);--ok:light-dark(#1d6b3a,#7fd39c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(26px,3.4vw,34px);color:var(--navy)}h3{font-size:20px}
+p{max-width:70ch}a{color:var(--teal)}
+input,textarea,select,button{font:inherit;font-size:16px;color:inherit}
+textarea,input[type=text],input[type=date]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+textarea{min-height:88px;resize:vertical}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.btn{min-height:44px;padding:10px 18px;border-radius:8px;border:2px solid var(--navy);background:var(--navy);color:var(--bg);font-weight:700;cursor:pointer}
+.btn.alt{background:transparent;color:var(--navy)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(28px,4vw,56px) 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--navy);color:light-dark(#fff,#0c1626)}
+:root[data-theme=dark] .hero,:root:not([data-theme]) .hero{background:light-dark(#002b5c,#9cc7ff)}
+.hero .wrap{padding-block:clamp(28px,4vw,48px);display:grid;gap:18px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:end}
+.hero h1{font-size:clamp(32px,4.6vw,48px)}
+.hero p{margin:0;opacity:.92}
+.rail{display:grid;gap:8px}
+.rail div{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px}
+.rail b{display:block;height:10px;border-radius:5px;background:color-mix(in srgb,currentColor 25%,transparent);overflow:hidden}
+.rail i{display:block;height:100%;width:0;background:var(--sky);transition:width .3s}
+.save{font-size:15px;margin-top:6px;opacity:.9}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <h1>ASAP Assessment and Planning</h1>
+   <p>Rate your transition programming, see your cluster scores, and build a SMART goal with an action plan. Your work saves on this device as you type, so you can close the page and come back.</p>
+   <p class="save" id="saveNote" aria-live="polite">Nothing entered yet.</p>
+  </div>
+  <div class="rail" id="rail" aria-label="Predictors rated in each cluster"></div>
+ </div>
+</header>
+
+<style>
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.links .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:6px}
+nav.links a{flex:none;padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--navy);font-weight:700;font-size:15px}
+nav.links a:hover{background:var(--panel)}
+@media(max-width:900px){nav.links{position:static}}
+</style>
+<nav class="links" aria-label="Form sections"><div class="wrap">
+ <a href="#team">Team</a><a href="#c0">Collaborative Systems</a><a href="#c1">Youth Skills</a><a href="#c2">Career Development</a><a href="#c3">Policy</a><a href="#plan">Goal and Action Plan</a><a href="#send">Save and Send</a>
+</div></nav>
+
+<main>
+<style>
+.card{background:var(--panel);border-radius:12px;padding:clamp(16px,2.4vw,24px);margin-top:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+label.f{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+.hint{color:var(--muted);font-size:15px}
+details.help{margin-top:14px}details.help summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:44px;display:flex;align-items:center}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="team"><div class="wrap">
+ <h2>Team information</h2>
+ <p>Complete the ASAP Assessment together at a Transition Team meeting. One person can fill this in for the whole team.</p>
+ <div class="card grid2">
+  <div><label class="f" for="t_school">School, district, or agency</label><input type="text" id="t_school" data-k="t_school"></div>
+  <div><label class="f" for="t_team">Transition team name</label><input type="text" id="t_team" data-k="t_team"></div>
+  <div><label class="f" for="t_by">Completed by</label><input type="text" id="t_by" data-k="t_by"></div>
+  <div><label class="f" for="t_date">Meeting date</label><input type="date" id="t_date" data-k="t_date"></div>
+  <div style="grid-column:1/-1"><label class="f" for="t_members">Team members present</label><textarea id="t_members" data-k="t_members" placeholder="Names and roles"></textarea></div>
+ </div>
+ <details class="help card"><summary>Review and score directions</summary>
+  <p>Select the rating statement that most closely describes the current implementation status of each predictor in your team’s review. Select an in-between rating, such as 1.5 or 2.5, when implementation falls between two rating statements. When choosing “No Rating,” note any missing or incomplete information. A “No Rating” has no numerical value. Briefly note the factors, data, and evidence considered when determining the rating.</p>
+  <p>Then use the scores to find clusters or predictors that need attention, mark them as priorities, and choose one or two predictors as priorities to develop one or two goals. High-need areas may not always be the best place to start: predictors rated 1.5 or 2.5 may have a good foundation to build on.</p>
+  <p class="hint">OP2P grant teams must complete: Interagency Collaboration, Parental Involvement, Transition Program, and Youth Support; Self-Determination and Self-Advocacy, and Goal Setting; Career Awareness, Occupational Courses, Paid Employment and Work Experiences, Work Study, and Career Technical Education.</p>
+ </details>
+</div></section>
+
+<style>
+.cl{border-top:6px solid var(--teal)}
+.pred{border:0;margin:18px 0 0;padding:0;background:var(--panel);border-radius:12px;overflow:hidden}
+.pred legend{float:left;width:100%;padding:14px 18px;background:var(--teal);color:light-dark(#fff,#0c1626);font-weight:700;font-size:19px}
+.pred legend+*{clear:both}
+.rub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line)}
+.opt{background:var(--bg);display:flex;flex-direction:column;gap:6px;padding:12px 14px;cursor:pointer;font-size:15px;line-height:1.45}
+.opt strong{font-size:15px;color:var(--navy)}
+.opt:has(input:checked){background:light-dark(#dff0fa,#18395a);box-shadow:inset 0 0 0 3px var(--sky)}
+.opt input{width:22px;height:22px;accent-color:var(--navy)}
+.halves{display:flex;flex-wrap:wrap;gap:10px 22px;padding:12px 18px;border-top:1px solid var(--line);font-size:15px}
+.halves label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.halves input{width:22px;height:22px;accent-color:var(--navy)}
+.pnotes{padding:0 18px 18px}
+.score{width:100%;border-collapse:collapse;margin-top:18px;background:var(--bg);border-radius:12px;overflow:hidden}
+.score th,.score td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}
+.score th{background:var(--navy);color:light-dark(#fff,#0c1626)}
+.score td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.score tfoot td{font-weight:700}
+.score input{width:24px;height:24px;accent-color:var(--navy)}
+@media(max-width:760px){.rub{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="clusters"></div>
+
+<section class="band" id="plan"><div class="wrap">
+ <h2>ASAP Goal and Action Plan</h2>
+ <p>Develop a clear, measurable goal that can be achieved within 6 to 12 months for the prioritized cluster or predictor. Example: “By May 30, 2027, 95% of all 8th graders with and without disabilities will participate in a minimum of two school-wide career-awareness activities, as measured by a checklist.” More examples: <a href="https://bit.ly/ASAPGoals">SMART Goal Starters and Action Steps Examples</a>.</p>
+ <div class="card">
+  <fieldset style="border:0;padding:0;margin:0"><legend><h3>Predictor Cluster (check one)</h3></legend>
+   <div class="halves" style="border:0;padding:0" id="pcl"></div></fieldset>
+  <fieldset style="border:0;padding:0;margin:14px 0 0"><legend><h3>Predictor Category</h3></legend>
+   <p class="hint" style="margin-top:0">Some action plans may address more than one area.</p>
+   <div class="halves" style="border:0;padding:0" id="pcat"></div></fieldset>
+ </div>
+ <div class="card">
+  <h3><label for="g_goal">SMART Goal</label></h3>
+  <textarea id="g_goal" data-k="g_goal" style="min-height:120px"></textarea>
+  <div class="grid2" id="smart" style="margin-top:14px"></div>
+ </div>
+</div></section>
+
+<style>
+.steps{width:100%;border-collapse:collapse;background:var(--bg);border-radius:12px;overflow:hidden}
+.steps th,.steps td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.steps th{background:var(--navy);color:light-dark(#fff,#0c1626);font-size:15px}
+.steps td:first-child{width:2.5em;font-weight:700;padding-top:16px}
+.steps textarea{min-height:56px}
+.steps input[type=checkbox]{width:24px;height:24px;margin-top:10px;accent-color:var(--navy)}
+@media(max-width:700px){.steps thead{display:none}.steps tr{display:grid;grid-template-columns:minmax(0,1fr);padding:10px 4px}.steps td{border:0;width:auto!important;padding:4px 8px}.steps td[data-l]::before{content:attr(data-l);display:block;font-weight:700;font-size:14px;color:var(--muted)}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h3>SMART Goal Action Steps</h3>
+ <p class="hint">Consider aligned effective practices. Include who carries out each step, when, and what resources are needed.</p>
+ <table class="steps"><thead><tr><th>#</th><th>Action step</th><th>Person(s) responsible</th><th>Due date</th><th>Completed</th></tr></thead><tbody id="stepRows"></tbody></table>
+</div></section>
+
+<style>
+.sendbox{background:var(--navy);color:light-dark(#fff,#0c1626);border-radius:14px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.sendbox a{color:inherit}
+.sendbox .btn{background:light-dark(#fff,#0c1626);color:var(--navy);border-color:light-dark(#fff,#0c1626)}
+.sendbox .btn.alt{background:transparent;color:inherit;border-color:currentColor}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.msg{font-size:15px;min-height:1.4em}
+.panel2{border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:18px}
+</style>
+<section class="band" id="send"><div class="wrap">
+ <h2>Save and send</h2>
+ <div class="sendbox">
+  <p style="margin:0"><strong>Send to Erin Berry, OSDE:</strong> erin.berry@sde.ok.gov</p>
+  <ol style="margin:0;padding-left:1.3em;display:grid;gap:6px">
+   <li><strong>Save as PDF</strong> and <strong>Save data file</strong>. The PDF is your completed guide; the data file (a spreadsheet) holds your ratings for grant reporting.</li>
+   <li><strong>Email both files</strong> to erin.berry@sde.ok.gov. “Open email” starts a message to Erin with a short summary. Attach both files, then press send in your email app.</li>
+  </ol>
+  <div class="row">
+   <button class="btn" id="dlPdf" type="button" hidden>Save as PDF</button>
+   <button class="btn" id="dlCsv" type="button" hidden>Save data file</button>
+   <a class="btn alt" id="mail" href="mailto:erin.berry@sde.ok.gov" style="text-decoration:none;display:inline-flex;align-items:center">Open email</a>
+   <button class="btn alt" id="dlTxt" type="button" hidden>Download as text</button>
+   <button class="btn alt" id="copy" type="button">Copy responses</button>
+  </div>
+  <p class="msg" id="noPdf" hidden>Saving files isn’t available in this view. Use “Copy responses” and paste them into an email to erin.berry@sde.ok.gov.</p>
+  <p class="msg" id="sendMsg" aria-live="polite"></p>
+ </div>
+ <div class="panel2">
+  <h3>Come back later</h3>
+  <p>Your answers save automatically in this browser on this device. To keep a copy or finish on another computer, download a progress file and load it there.</p>
+  <div class="row">
+   <button class="btn alt" id="dlJson" type="button" hidden>Download progress file</button>
+   <label class="btn alt" style="display:inline-flex;align-items:center">Load progress file<input type="file" id="load" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label>
+   <button class="btn alt" id="clear" type="button">Start over</button>
+  </div>
+  <p class="msg" id="fileMsg" aria-live="polite"></p>
+  <div id="confirmClear" hidden><p><strong>Erase every answer on this device?</strong> This can’t be undone unless you have a progress file.</p><div class="row"><button class="btn" id="yesClear" type="button">Yes, erase</button><button class="btn alt" id="noClear" type="button">Keep my answers</button></div></div>
+ </div>
+ <p class="hint" style="margin-top:28px">Adapted from the ASAP Assessment and Planning Guide, Oklahoma Pathways to Partnerships Project (OP2P), Oklahoma State Department of Education. The contents of this guide were developed under grant H421E230012 from the U.S. Department of Education. Visit <a href="https://planyourwayok.com">PlanYourWayOK.com</a> for the full guide.</p>
+</div></section>
+</main>
+
+<script>
+{
+const L1="Little to no evidence of implementation or not individualized.",NR="Need more or different data to determine implementation.";
+const C=[
+{n:"Collaborative Systems for Youth Support",s:"Collaborative Systems",i:"Collaborative systems designed to support youth are associated with better adult life outcomes and are most effective when they work “top down” as well as “bottom up,” with leadership approval, support, and resources, and active participation by youth, families, educators, adult agency partners, and community members.",p:[
+["Interagency Collaboration","Ongoing and effective partnerships and communication occur between school staff and many community or agency partners.","Inconsistent partnerships and communication between school staff and community or agency partners."],
+["Parental Involvement","The team cultivates a welcoming environment. Families are valued as active partners and decision makers in all aspects of transition planning.","Family input is welcomed, but families and youth are mostly passive attendees at formal meetings."],
+["Transition Program","Students have access to effective programs focused on transition as an option in their high school curriculum.","Students have limited access to effective programs focused on transition."],
+["Youth Support","All youth have a network of support. Agency partners routinely meet with school teams to engage in transition planning with youth. Students are connected to agencies well before graduation.","Some youth have a support network. Some agency partners attend some IEP meetings for some youth. Students are sometimes connected to agencies early."],
+["Parent Expectations","Families are encouraged and supported to hold high expectations for their child’s life as an adult. School and agency staff communicate high expectations to families in spoken word, decisions, and actions.","Some families are encouraged to have high expectations for their child’s life as an adult. School and agency staff inconsistently communicate high expectations."]]},
+{n:"Youth Skills",s:"Youth Skills",i:"The transition skills youth acquire equip them to achieve their adult life ambitions. Some skills concern a youth’s personal development; others are connected to learning, living, and working in the community. Fostering Youth Skills is an ideal opportunity for educators and adult service personnel to collaborate.",p:[
+["Community Experiences","All youth have access to activities occurring outside of the school, program, or institutional setting, that are supported with classroom instruction, where youth apply academic, social, and/or general work behaviors and skills. Activities have planned, intentional learning outcomes.","Some youth have access to learning activities in the community. Or the community activities are not supported with classroom instruction, or the activities do not have planned learning outcomes."],
+["Self-Determination and Self-Advocacy","Skills associated with self-determination and independent living are assessed and taught with the same rigor as academic skills. Instruction is individualized, and youth are afforded opportunities to practice and use skills in the authentic environments where they will be required.","Skills associated with self-determination and independent living are not systematically assessed and taught to all youth. Instruction is sometimes individualized for youth with the greatest need. Practice opportunities are limited to rehearsal within the school."],
+["Goal Setting","Skills associated with goal setting are assessed and taught with the same rigor as academic skills. Instruction is individualized. Youth are empowered to take charge of transition planning. Youth have opportunities to set both short- and long-term goals and communicate them to their team.","Skills associated with goal setting are not systematically assessed and taught to all youth. Transition planning activities are managed by staff, and youth are primarily passive participants in formal meetings."],
+["Social Skills","Social skills are systematically assessed and taught with the same rigor as academic skills. Instruction is individualized, and youth are provided opportunities to practice and use skills in authentic environments where they are required.","Social skills are not systematically assessed and taught. Instruction is sometimes individualized, and some youth are provided opportunities to practice and use skills in authentic environments where they are required."],
+["Travel Skills","All youth have access to practice and experiences in travelling independently within their community, supported by classroom instruction. Youth are exposed to a variety of public and private transportation options available in their community, and as pedestrians. Travel skills are taught and assessed with the same rigor as academic skills.","Some youth have access to opportunities to practice and gain experience travelling independently within their community, sometimes supported by classroom instruction. Youth are not exposed to a variety of public and private transportation options available in their community, and as pedestrians. Travel skills are not taught and assessed with the same rigor as academic skills."],
+["Technology Skills","All youth have access to and instruction with current technology and assistive technology, if needed. All youth are taught digital citizenship, such as safety, etiquette, ethics, and accessibility. All youth have frequent opportunities to use technology aligned with postsecondary goals, including but not limited to career exploration and budgeting.","Some youth have access to and instruction with current technology and assistive technology, if needed. Some youth are taught digital citizenship, such as safety, etiquette, ethics, and accessibility. Some youth have frequent opportunities to use technology aligned with postsecondary goals, including but not limited to career exploration and budgeting."]]},
+{n:"Career Development",s:"Career Development",i:"Career development is a cornerstone to successful adult outcomes. It helps youth develop their career interests and begin to view themselves as workers and adult consumers. It goes beyond a job, takes a whole-life planning perspective, and requires interdisciplinary and interagency collaboration.",p:[
+["Career Awareness","All youth learn about training, education, and skills needed in various occupational pathways. All youth build a profile of SPIN (strengths, preferences, interests, and needs) to assist in learning more about career paths that are a good fit. All youth engage in career awareness designed to also develop self-awareness.","Some youth learn about the training, education, and skills needed in various occupational pathways. Some youth build a profile of SPIN. Some youth engage in career awareness activities designed to also develop self-awareness."],
+["Occupational Courses","All youth have access to Occupational courses that are designed to develop occupational specific skills through instruction, and experiences focused on their desired employment goals.","Some youth have access to Occupational courses or available courses are not focused on their desired employment goals."],
+["Paid Employment and Work Experiences","All youth have access to community-based work experiences supported by classroom instruction. The school and community environment encourages youth to seek employment, volunteering, or internships while in high school.","Some youth have access to community-based work experiences. Or there is no continuum of options. The school and community environment does not encourage youth to seek employment, volunteering, or internships while in high school."],
+["Work Study","All youth have access to work study programs that include options for paid and nonpaid work experiences (in school and in the community), gaining high school credits, meeting graduation requirements, classroom instruction on employability skills and attitudes, practice and simulation with interviewing, interpersonal relationships, resume building, adult living skills such as technology use, communication (written and verbal), problem solving, decision making.","Some youth have access to work study programs that include all the features of effective programs. Or available study programs do not include all the features of effective programs."],
+["Career Technical Education","All youth have access to CTE high school programs of their choice. Youth also have access to CTE programs, of varying lengths, for adults through CTE Adult Ed programs, community colleges and other post-secondary providers.","Some youth have access to CTE high school programs, or choices of programs are limited, or youth are unaware of adult CTE options."]]},
+{n:"Policy",s:"Policy",i:"Policies are rules, principles, guidelines, or frameworks adopted by an organization to achieve long-term goals. Agency or school policies on transition planning guide decisions that improve adult life outcomes for youth.",p:[
+["CCRA Requirements and High School Diploma Status","All students with disabilities have access to remediation, preparation for formal test taking, and determination of appropriate learning and test setting accommodations. Student credit and graduation requirement status is reviewed regularly, and adjustments are made as indicated.","Some students with disabilities have access to remediation, preparation for formal test taking, and determination of appropriate learning and test setting accommodations. Student credit/graduation status is not reviewed regularly."],
+["Participation in General Education","The school or agency has in place effective policies for participation in general education that include establishing a receptive climate, using the principles of Universal Design for Learning, frequent formative assessment, and providing interventions for social, behavioral, communication, and learning needs. These policies also address collaboration among educators, therapy staff, and agency personnel.","The school or agency does not have in place effective policies for participation in general education. Or policies do not address collaboration with professional partners in other systems."],
+["Program of Study","The school has in place a planning process whereby students are assisted to create or modify a program of study designed to develop students’ academic and functional achievement to support the attainment of students’ individual post-school aspirations.","The school does not have a planning process that assists students to create or modify a program of study. Or options are limited or not aligned to support attainment of students’ individual post-school aspirations."]]}];
+const CATS=["Interagency Collaboration","Parent Expectations","Parent Involvement","Student Support","Transition Program","Community Experiences","Goal Setting","Self-Care and Independent Living","Self-Determination and Self-Advocacy","Social Skills","Travel Skills","Technology Skills","Decision Making","Career Awareness","Career Technical Education","Occupational Courses","Paid Employment and Work Experience","Work Study","CCRA or Diploma Status","Participation in General Education","Program of Study"];
+const SM=[["S","Specific","What is to be achieved, by whom, where, and when?"],["M","Measurable","How much? How many? How often? What is the change over time?"],["A","Achievable","Is the goal something our team has the power to achieve?"],["R","Results-Focused","Is the outcome a change in knowledge, behavior, or condition?"],["T","Time-Bound","Is the timeframe specific to month and year?"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const pid=(c,p)=>"r"+c+"_"+p;
+$("clusters").innerHTML=C.map((c,ci)=>`<section class="band" id="c${ci}"><div class="wrap"><h2>Predictor Cluster ${["One","Two","Three","Four"][ci]}: ${esc(c.n)}</h2><p>${esc(c.i)}</p><h3>Review and score</h3>`+
+ c.p.map((p,pi)=>{const k=pid(ci,pi);return `<fieldset class="pred"><legend>${esc(p[0])}</legend><div class="rub">`+
+ [["3","3 – Implemented and effective",p[1]],["2","2 – Somewhat implemented and/or effective",p[2]],["1","1 – Not effective",L1],["NR","No rating",NR]].map(o=>`<label class="opt"><input type="radio" name="${k}" value="${o[0]}" data-k="${k}"><strong>${o[1]}</strong>${esc(o[2])}</label>`).join("")+
+ `</div><div class="halves"><span class="hint">In between:</span>`+["2.5","1.5"].map(v=>`<label><input type="radio" name="${k}" value="${v}" data-k="${k}">${v}</label>`).join("")+
+ `</div><div class="pnotes"><label class="f" for="${k}n">Evidence and data considered</label><textarea id="${k}n" data-k="${k}n"></textarea></div></fieldset>`}).join("")+
+ `<h3 style="margin-top:28px">Score and profile</h3><table class="score"><thead><tr><th>${esc(c.n)}</th><th style="text-align:right">Score</th><th>Priority?</th></tr></thead><tbody>`+
+ c.p.map((p,pi)=>`<tr><td>${esc(p[0])}</td><td class="n" id="${pid(ci,pi)}s">–</td><td><input type="checkbox" id="${pid(ci,pi)}p" data-k="${pid(ci,pi)}p" aria-label="Priority: ${esc(p[0])}"></td></tr>`).join("")+
+ `</tbody><tfoot><tr><td>Total cluster score</td><td class="n" id="tot${ci}">–</td><td></td></tr></tfoot></table>`+
+ `<div class="card"><label class="f" for="n${ci}">Notes</label><p class="hint" style="margin-top:0">List evidence and data that support your ratings. Note specific facts or examples the team considered, priorities for goals, and follow-up items.</p><textarea id="n${ci}" data-k="n${ci}" style="min-height:140px"></textarea></div></div></section>`).join("");
+$("pcl").innerHTML=C.map((c,ci)=>`<label><input type="radio" name="g_cl" value="${esc(c.s)}" data-k="g_cl">${esc(c.s)}</label>`).join("");
+$("pcat").innerHTML=CATS.map((c,i)=>`<label><input type="checkbox" data-k="g_cat${i}" id="g_cat${i}">${esc(c)}</label>`).join("");
+$("smart").innerHTML=SM.map(s=>`<div><label class="f" for="g_${s[0]}">${s[0]} – ${s[1]}</label><span class="hint">${s[2]}</span><textarea id="g_${s[0]}" data-k="g_${s[0]}" style="min-height:64px"></textarea></div>`).join("");
+$("stepRows").innerHTML=Array.from({length:15},(_,i)=>`<tr><td>${i+1}.</td><td data-l="Action step"><textarea data-k="s${i}a" aria-label="Action step ${i+1}"></textarea></td><td data-l="Person(s) responsible"><textarea data-k="s${i}p" aria-label="Person(s) responsible, step ${i+1}"></textarea></td><td data-l="Due date"><input type="date" data-k="s${i}d" aria-label="Due date, step ${i+1}"></td><td data-l="Completed"><input type="checkbox" data-k="s${i}c" aria-label="Step ${i+1} completed"></td></tr>`).join("");
+
+const KEY="asap-form-v1";
+const els=()=>[...document.querySelectorAll("[data-k]")];
+function collect(){const d={};for(const e of els()){const k=e.dataset.k;if(e.type==="radio"){if(e.checked)d[k]=e.value}else if(e.type==="checkbox"){if(e.checked)d[k]=true}else if(e.value)d[k]=e.value}return d}
+function apply(d){for(const e of els()){const k=e.dataset.k;if(e.type==="radio")e.checked=d[k]===e.value;else if(e.type==="checkbox")e.checked=!!d[k];else e.value=d[k]||""}refresh()}
+function refresh(){const d=collect();$("rail").innerHTML=C.map((c,ci)=>{let n=0,t=0,any=false;c.p.forEach((p,pi)=>{const v=d[pid(ci,pi)];const cell=$(pid(ci,pi)+"s");cell.textContent=v?(v==="NR"?"No rating":v):"–";if(v){n++;if(v!=="NR"){t+=parseFloat(v);any=true}}});$("tot"+ci).textContent=any?String(t):"–";
+ return `<div><span>${esc(c.s)}<b><i style="width:${Math.round(n/c.p.length*100)}%"></i></b></span><span>${n}/${c.p.length}</span></div>`}).join("");
+ const m=$("mail");m.href="mailto:erin.berry@sde.ok.gov?subject="+encodeURIComponent("ASAP Assessment – "+(d.t_school||"Transition team"))+"&body="+encodeURIComponent(summary(d));}
+let timer=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify({v:1,saved:Date.now(),d:collect()}));const t=new Date();$("saveNote").textContent="Saved on this device at "+t.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})+"."}catch(e){$("saveNote").textContent="This browser can’t save automatically. Use “Download progress file” before you leave."}}
+document.addEventListener("input",e=>{if(!e.target.dataset||!e.target.dataset.k)return;refresh();clearTimeout(timer);timer=setTimeout(save,400)});
+document.addEventListener("change",e=>{if(!e.target.dataset||!e.target.dataset.k)return;refresh();save()});
+function report(d){const L=[];const add=s=>L.push(s);
+ add("ASAP ASSESSMENT AND PLANNING");add("School/district/agency: "+(d.t_school||""));add("Team: "+(d.t_team||""));add("Completed by: "+(d.t_by||""));add("Meeting date: "+(d.t_date||""));add("Team members present: "+(d.t_members||""));
+ C.forEach((c,ci)=>{add("");add("== "+c.n.toUpperCase()+" ==");let t=0,any=false;c.p.forEach((p,pi)=>{const k=pid(ci,pi),v=d[k];if(v&&v!=="NR"){t+=parseFloat(v);any=true}add("- "+p[0]+": "+(v?(v==="NR"?"No rating":v):"not rated")+(d[k+"p"]?"  [PRIORITY]":""));if(d[k+"n"])add("   Evidence: "+d[k+"n"])});add("Total cluster score: "+(any?t:"–"));if(d["n"+ci])add("Notes: "+d["n"+ci])});
+ add("");add("== GOAL AND ACTION PLAN ==");add("Predictor cluster: "+(d.g_cl||""));add("Predictor category: "+CATS.filter((c,i)=>d["g_cat"+i]).join("; "));add("SMART goal: "+(d.g_goal||""));SM.forEach(s=>{if(d["g_"+s[0]])add(s[1]+": "+d["g_"+s[0]])});
+ add("Action steps:");for(let i=0;i<15;i++){if(d["s"+i+"a"]||d["s"+i+"p"]||d["s"+i+"d"])add((i+1)+". "+(d["s"+i+"a"]||"")+" | Responsible: "+(d["s"+i+"p"]||"")+" | Due: "+(d["s"+i+"d"]||"")+" | "+(d["s"+i+"c"]?"Completed":"Not completed"))}
+ return L.join("\n")}
+function totals(d){return C.map((c,ci)=>{let t=0,any=false;c.p.forEach((p,pi)=>{const v=d[pid(ci,pi)];if(v&&v!=="NR"){t+=parseFloat(v);any=true}});return any?t:null})}
+function summary(d){const T=totals(d),L=["Hello Erin,","","Our completed ASAP Assessment and Planning Guide (PDF) and data file (CSV) are attached.","","School/district/agency: "+(d.t_school||""),"Team: "+(d.t_team||""),"Meeting date: "+(d.t_date||""),"","Cluster scores:"];
+ C.forEach((c,ci)=>L.push("- "+c.n+": "+(T[ci]===null?"not scored":T[ci])));
+ const pr=[];C.forEach((c,ci)=>c.p.forEach((p,pi)=>{if(d[pid(ci,pi)+"p"])pr.push(p[0])}));L.push("","Priorities: "+(pr.join(", ")||"none marked"),"","SMART goal: "+(d.g_goal||""),"","Thank you,",d.t_by||"");return L.join("\n")}
+const clean=x=>String(x==null?"":x).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,"-").replace(/…/g,"...").replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF]/g,"");
+const RM={"3":1,"2":2,"1":3,"NR":4};
+function meaning(p,v){if(!v)return "";if(v==="2.5")return "Between 3 and 2";if(v==="1.5")return "Between 2 and 1";return v==="3"?p[1]:v==="2"?p[2]:v==="1"?L1:NR}
+function loadJs(src){return new Promise((ok,no)=>{const sc=document.createElement("script");sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+let libs=null;
+async function getLibs(){if(!libs)libs=(async()=>{await loadJs("https://cdn.jsdelivr.net/npm/jspdf@3.0.4/dist/jspdf.umd.min.js");await loadJs("https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.8/dist/jspdf.plugin.autotable.min.js")})();await libs;return window.jspdf}
+async function buildPdf(d){const J=await getLibs();const doc=new J.jsPDF({unit:"pt",format:"letter"});
+ const at=(o)=>{if(typeof doc.autoTable==="function")doc.autoTable(o);else window.jspdfAutoTable.autoTable(doc,o)};
+ const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=48;const NAVY=[0,43,92],TEAL=[17,98,127];let y=M;
+ doc.setProperties({title:"ASAP Assessment and Planning - "+clean(d.t_school||"Transition team"),author:clean(d.t_by||""),subject:"Completed ASAP Assessment and Planning Guide"});
+ const need=h=>{if(y+h>H-M){doc.addPage();y=M}};
+ const head=(t,col)=>{need(150);doc.setFillColor(...(col||TEAL));doc.rect(M,y,W-2*M,26,"F");doc.setTextColor(255);doc.setFont("helvetica","bold");doc.setFontSize(13);doc.text(clean(t),M+10,y+17.5);doc.setTextColor(20);y+=36};
+ const para=(t,size)=>{doc.setFont("helvetica","normal");doc.setFontSize(size||10);const ls=doc.splitTextToSize(clean(t),W-2*M);for(const l of ls){need(14);doc.text(l,M,y);y+=13.5}y+=4};
+ const label=t=>{need(30);doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text(clean(t),M,y);y+=15};
+ const tbl=(headRow,body,cols)=>{at({startY:y,head:[headRow.map(clean)],body:body.map(r=>r.map(clean)),margin:{left:M,right:M,bottom:M+10},styles:{font:"helvetica",fontSize:9,cellPadding:5,valign:"top",lineColor:[201,214,227],lineWidth:.5},headStyles:{fillColor:NAVY,textColor:255},columnStyles:cols||{},rowPageBreak:"avoid"});y=doc.lastAutoTable.finalY+14};
+ doc.setFillColor(...NAVY);doc.rect(0,0,W,96,"F");doc.setTextColor(255);doc.setFont("helvetica","bold");doc.setFontSize(22);doc.text("ASAP Assessment and Planning",M,48);doc.setFont("helvetica","normal");doc.setFontSize(12);doc.text(clean((d.t_school||"")+(d.t_team?"  |  "+d.t_team:"")),M,72);doc.setTextColor(20);y=120;
+ tbl(["Team information",""],[["School, district, or agency",d.t_school||""],["Transition team",d.t_team||""],["Completed by",d.t_by||""],["Meeting date",d.t_date||""],["Team members present",d.t_members||""]],{0:{cellWidth:150,fontStyle:"bold"}});
+ const T=totals(d);
+ C.forEach((c,ci)=>{head("Predictor Cluster "+["One","Two","Three","Four"][ci]+": "+c.n);
+  tbl(["Predictor","Rating","What the rating means","Evidence and data considered"],c.p.map((p,pi)=>{const v=d[pid(ci,pi)];return [p[0],v?(v==="NR"?"No rating":v):"Not rated",meaning(p,v),d[pid(ci,pi)+"n"]||""]}),{0:{cellWidth:100,fontStyle:"bold"},1:{cellWidth:50},2:{cellWidth:170}});
+  tbl(["Score and profile","Score","Priority?"],c.p.map((p,pi)=>{const v=d[pid(ci,pi)];return [p[0],v?(v==="NR"?"No rating":v):"-",d[pid(ci,pi)+"p"]?"Yes":""]}).concat([["Total cluster score",T[ci]===null?"-":String(T[ci]),""]]),{1:{cellWidth:70,halign:"right"},2:{cellWidth:70}});
+  if(d["n"+ci]){label("Notes");para(d["n"+ci])}});
+ head("ASAP Goal and Action Plan",NAVY);
+ tbl(["Area of improvement",""],[["Predictor cluster",d.g_cl||""],["Predictor category",CATS.filter((x,i)=>d["g_cat"+i]).join("; ")],["SMART goal",d.g_goal||""]].concat(SM.filter(m=>d["g_"+m[0]]).map(m=>[m[0]+" - "+m[1],d["g_"+m[0]]])),{0:{cellWidth:130,fontStyle:"bold"}});
+ const rows=[];for(let i=0;i<15;i++){if(d["s"+i+"a"]||d["s"+i+"p"]||d["s"+i+"d"])rows.push([String(i+1),d["s"+i+"a"]||"",d["s"+i+"p"]||"",d["s"+i+"d"]||"",d["s"+i+"c"]?"Yes":""])}
+ if(!rows.length)rows.push(["","No action steps entered","","",""]);
+ need(90);label("SMART Goal Action Steps");tbl(["#","Action step","Person(s) responsible","Due date","Completed"],rows,{0:{cellWidth:24},2:{cellWidth:110},3:{cellWidth:66},4:{cellWidth:62}});
+ para("Adapted from the ASAP Assessment and Planning Guide, Oklahoma Pathways to Partnerships Project (OP2P), Oklahoma State Department of Education. Developed under grant H421E230012 from the U.S. Department of Education.",8);
+ const n=doc.getNumberOfPages(),today=new Date().toLocaleDateString();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(90);doc.text("ASAP Assessment and Planning  |  Saved "+today,M,H-24);doc.text("Page "+i+" of "+n,W-M,H-24,{align:"right"})}
+ return doc.output("blob")}
+function csv(d){const T=totals(d),H=["School/District/Agency","Team","Completed By","Meeting Date","Team Members Present"],V=[d.t_school,d.t_team,d.t_by,d.t_date,d.t_members];
+ C.forEach((c,ci)=>{c.p.forEach((p,pi)=>{const v=d[pid(ci,pi)];H.push(c.s+": "+p[0]+" - Rating",c.s+": "+p[0]+" - Priority");V.push(v?(v==="NR"?"No rating":v):"",d[pid(ci,pi)+"p"]?"Yes":"No")});H.push(c.s+" - Total Cluster Score",c.s+" - Predictors Rated");V.push(T[ci]===null?"":String(T[ci]),String(c.p.filter((p,pi)=>d[pid(ci,pi)]).length))});
+ H.push("Goal: Predictor Cluster","Goal: Predictor Category","SMART Goal","Action Steps Entered","Action Steps Completed");
+ let n=0,k=0;for(let i=0;i<15;i++){if(d["s"+i+"a"]){n++;if(d["s"+i+"c"])k++}}
+ V.push(d.g_cl,CATS.filter((x,i)=>d["g_cat"+i]).join("; "),d.g_goal,String(n),String(k));
+ H.push("Form Saved");V.push(new Date().toLocaleString());
+ const q=x=>{x=String(x==null?"":x).replace(/\r?\n/g," ");if(/^[=+\-@]/.test(x)&&!/^-?\d/.test(x))x="'"+x;return /[",]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x};
+ return "\uFEFF"+H.map(q).join(",")+"\r\n"+V.map(q).join(",")+"\r\n"}
+let stored=null;try{stored=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+if(stored&&stored.d){apply(stored.d);$("saveNote").textContent="Welcome back. Your saved answers from "+new Date(stored.saved).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" are loaded."}else refresh();
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(report(collect()));$("sendMsg").textContent="Responses copied. Paste them into an email to erin.berry@sde.ok.gov."}catch(e){$("sendMsg").textContent="Copying isn’t allowed here. Use “Download responses” instead."}});
+$("mail").addEventListener("click",()=>{$("sendMsg").textContent="Your email app should open with a message to Erin. Attach your PDF, then press send there. Nothing is sent until you do."});
+$("load").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j||!j.d)throw 0;apply(j.d);save();$("fileMsg").textContent="Progress file loaded."}catch(err){$("fileMsg").textContent="That file couldn’t be read. Choose a progress file downloaded from this form."}e.target.value=""});
+$("clear").addEventListener("click",()=>{$("confirmClear").hidden=false;$("yesClear").focus()});
+$("noClear").addEventListener("click",()=>{$("confirmClear").hidden=true});
+$("yesClear").addEventListener("click",()=>{try{localStorage.removeItem(KEY)}catch(e){}apply({});$("confirmClear").hidden=true;$("fileMsg").textContent="All answers erased.";$("saveNote").textContent="Nothing entered yet."});
+const stamp=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
+const slug=()=>(collect().t_school||"team").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"team";
+function saveFile(name,data,type){const blob=data instanceof Blob?data:new Blob([data],{type});const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+for(const id of ["dlJson","dlTxt","dlPdf","dlCsv"])$(id).hidden=false;
+$("dlCsv").addEventListener("click",()=>{try{saveFile("ASAP-data-"+slug()+"-"+stamp()+".csv",csv(collect()),"text/csv;charset=utf-8");$("sendMsg").textContent="Data file saved to your Downloads folder. Attach it with your PDF in an email to erin.berry@sde.ok.gov."}catch(e){$("sendMsg").textContent="The data file couldn’t be saved. Use “Copy responses” instead."}});
+$("dlPdf").addEventListener("click",async()=>{const b=$("dlPdf");b.disabled=true;$("sendMsg").textContent="Building your PDF…";try{const blob=await buildPdf(collect());saveFile("ASAP-Guide-"+slug()+"-"+stamp()+".pdf",blob,"application/pdf");$("sendMsg").textContent="PDF saved to your Downloads folder. Now email it to erin.berry@sde.ok.gov. “Open email” starts the message for you."}catch(e){$("sendMsg").textContent="The PDF couldn’t be made. Check your internet connection and try again, or use “Copy responses.”"}b.disabled=false});
+$("dlJson").addEventListener("click",()=>{try{saveFile("ASAP-progress-"+slug()+"-"+stamp()+".json",JSON.stringify({v:1,saved:Date.now(),d:collect()},null,1),"application/json");$("fileMsg").textContent="Progress file saved to your Downloads folder. Use “Load progress file” to pick up where you left off."}catch(e){$("fileMsg").textContent="The progress file couldn’t be saved."}});
+$("dlTxt").addEventListener("click",()=>{try{saveFile("ASAP-responses-"+slug()+"-"+stamp()+".txt",report(collect()),"text/plain;charset=utf-8");$("sendMsg").textContent="Responses saved to your Downloads folder."}catch(e){$("sendMsg").textContent="Use “Copy responses” instead."}});
+}
+</script>
+</body>
+</html>
